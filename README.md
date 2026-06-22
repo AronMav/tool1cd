@@ -1,5 +1,7 @@
 # Tool 1CD
 
+[![CI](https://github.com/AronMav/tool1cd/actions/workflows/ci.yml/badge.svg)](https://github.com/AronMav/tool1cd/actions/workflows/ci.yml)
+
 Полезный инструмент для работы с файлами 1CD за авторством Валерия Агеева с адаптацией от сообщества.
 
 ## Что здесь происходит
@@ -10,11 +12,12 @@
 
 Проект в процессе разработки.
 
-Последние тестовые сборки можно получать через публичные CI-сервера:
+Готовые сборки консольной версии `ctool1cd` публикуются в [релизах на GitHub](https://github.com/AronMav/tool1cd/releases/latest):
 
- * [Win-x64 консольное](https://storage.yandexcloud.net/appveyor/tool1cd/develop/win/ctool1cd.exe)
- * [Win-x64 GUI](https://storage.yandexcloud.net/appveyor/tool1cd/develop/win/tool1cd.zip)
- * [Ubuntu](https://launchpad.net/~dmpas/+archive/ubuntu/e8):
+ * [Windows x64](https://github.com/AronMav/tool1cd/releases/latest/download/ctool1cd-windows-x64.zip)
+ * [Linux x64](https://github.com/AronMav/tool1cd/releases/latest/download/ctool1cd-linux-x64.zip)
+
+Для Ubuntu доступна сборка в [community-репозитории](https://launchpad.net/~dmpas/+archive/ubuntu/e8):
 ```sh
 sudo add-apt-repository ppa:dmpas/e8
 sudo apt-get update
@@ -97,6 +100,18 @@ sudo apt-get install ctool1cd
  `-slo, -SaveLostObjects <путь>`
 
    Найти потерянные объекты и сохранить.
+
+ `-sts, -SaveTablesSize <путь>`
+
+   Сохранить размеры таблиц базы в указанный файл.
+
+ `-ct, -ClearTable <таблица>`
+
+   Пометить удалёнными все записи указанной таблицы. Команда изменяет базу.
+
+ `-dr, -DeleteRecord <таблица> <номер>`
+
+   Пометить удалённой одну запись таблицы по её физическому номеру. Команда изменяет базу.
 
 Если в пути содержатся пробелы, его необходимо заключать в кавычки. Пути следует указывать без завершающего слеша `/` и бэкслеша `\`
 Для команд `-dc`, `-ddc`, `-drc` вместо пути можно указывать имя файла конфигурации (имя файла должно заканчиваться на `.cf`).
